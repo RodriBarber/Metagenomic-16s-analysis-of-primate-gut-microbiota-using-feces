@@ -678,21 +678,17 @@ qiime boots kmer-diversity --i-table analysis/asv-table-ms4.qza --i-sequences an
 qiime tools view analysis/boots-kmer-diversity/scatter_plot.qzv
 ```
 
-Como se pude observar el la figura (beta_diversity.png), las replicas
+Como se pude observar el la figura (beta_diversity.png), las réplicas
 biológicas de cada especie se agrupan juntas, lo que indica que la
 diversidad de las muestras es consistente dentro de cada especie. Lo que
-es más importante, es que los indiciduos relacionados filogeneticamente
-tienden a agruparse juntoos. Patrón que también se obvserba levemente en
-función de la dieta. Aunque en este caso existe más dispersión en la
+es más importante, es que los individuos relacionados filogeneticamente
+tienden a agruparse juntos. Patrón que también se obvserba levemente en
+función de la dieta, aunque en este caso existe más dispersión en la
 distribución de las muestras. No obstante, el porcentaje de variabilidad
-explicada es solo del 25%, por lo que hay hay bastante estructura no
+explicada es solo del 25%, por lo que existe bastante estructura no
 capturada.
 
-Además también se presentan valores de shanon muy elevados
-(alpha_diversity.png), lo que indica que la diversidad de las muestras
-es alta. En general, se observa una buena diversidad de las muestras y
-una buena consistencia entre las réplicas biológicas.
-
+Por otro lado, la diversidad alfa (alpha_diversity.png), medida con el índice de Shannon, muestra valores superiores a 10 bits. Este valor absoluto no es directamente comparable con los índices de Shannon calculados sobre ASVs de forma canónica, ya que la entropía de Shannon fue calculada sobre perfiles de k-mers. Por ello, estos valores se interpretan únicamente de forma relativa entre las muestras del estudio, mostrando diversidades similares entre muestras 
 # Análisis de la composición taxonómica
 
 ## Barplot completo
