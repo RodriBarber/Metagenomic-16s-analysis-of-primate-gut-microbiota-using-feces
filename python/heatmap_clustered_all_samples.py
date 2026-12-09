@@ -28,7 +28,6 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import seaborn as sns  # noqa: E402
 from scipy.cluster.hierarchy import linkage  # noqa: E402
@@ -176,10 +175,13 @@ def main():
     plt.setp(g.ax_heatmap.get_xticklabels(), rotation=90, fontsize=5,
              style="italic")
 
-    # Marcamos las muestras por debajo del umbral de mapeo con color y negrita
-    low_labels = {lab for lab, s in zip(labels, samples) if s in low}
-    for tick in g.ax_heatmap.get_xticklabels():
-        if tick.get_text() in low_labels:
+    # Marcamos las muestras por debajo del umbral de mapeo con color y negrita.
+    # Se identifica cada tick por su posicion (orden del dendrograma), no por su
+    # texto: sin SHOW_SAMPLE_IDS varias muestras comparten etiqueta de especie.
+    low_set = set(low)
+    order = g.dendrogram_col.reordered_ind
+    for tick, i in zip(g.ax_heatmap.get_xticklabels(), order):
+        if samples[i] in low_set:
             tick.set_color(COLOR_LOW)
             tick.set_fontweight("bold")
     plt.setp(g.ax_heatmap.get_yticklabels(), rotation=0, fontsize=8)
@@ -193,6 +195,8 @@ def main():
             tick.set_color(COLOR_GUT); n_gut += 1
         elif clas.startswith("contamin"):
             tick.set_color(COLOR_CONT); n_cont += 1
+        else:
+            n_na += 1
 
     # Leyendas
     h_gu = [plt.Rectangle((0, 0), 1, 1, color=GUILD_COLORS[g]) for g in guilds]
